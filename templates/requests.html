@@ -43,3 +43,48 @@
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ScrapConnect - Fabric Requests</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Received Fabric Requests</h1>
+    <p>Here you can view people interested in your fabric scraps.</p>
+
+    {% for request in requests %}
+    <div class="feature-card">
+        <h3>{{ request.fabric_name }}</h3>
+        <p><strong>Requester:</strong> {{ request.requester_name }}</p>
+        <p><strong>Category:</strong> {{ request.requester_category }}</p>
+        <p><strong>Contact:</strong> {{ request.contact }}</p>
+        <p><strong>Message:</strong> {{ request.message }}</p>
+        <p>
+    <strong>Status:</strong>
+    <span class="request-status request-{{ request.request_status|lower }}">
+        {{ request.request_status }}
+    </span>
+</p>
+
+<form action="/update-request/{{ request.id }}" method="POST">
+    <button type="submit" name="request_status" value="Accepted">
+        Accept Request
+    </button>
+
+    <button type="submit" name="request_status" value="Rejected">
+        Reject Request
+    </button>
+</form>
+    </div>
+
+    {% else %}
+    <p>No fabric requests received yet.</p>
+    {% endfor %}
+
+    <p><a href="/">Back to Home</a></p>
+
+</body>
+</html>
