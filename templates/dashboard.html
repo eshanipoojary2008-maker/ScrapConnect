@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ScrapConnect Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>ScrapConnect Dashboard</h1>
+    <p>Overview of textile waste reuse activities.</p>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <h3>Total Fabric Listings</h3>
+            <h2>{{ total_fabrics }}</h2>
+        </div>
+
+        <div class="feature-card">
+            <h3>Available Fabrics</h3>
+            <h2>{{ available_fabrics }}</h2>
+        </div>
+
+        <div class="feature-card">
+            <h3>Total Requests</h3>
+            <h2>{{ total_requests }}</h2>
+        </div>
+
+        <div class="feature-card">
+            <h3>Pending Requests</h3>
+            <h2>{{ pending_requests }}</h2>
+        </div>
+
+        <div class="feature-card">
+            <h3>Accepted Requests</h3>
+            <h2>{{ accepted_requests }}</h2>
+        </div>
+
+    </div>
+
+    <p><a href="/">Back to Home</a></p>
+
+</body>
+</html>
